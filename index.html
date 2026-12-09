@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarvinoz | Shaxsiy Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0b18;
+    --card: #15152a;
+    --purple: #a855f7;
+    --cyan: #22d3ee;
+    --white: #f8fafc;
+    --muted: #a1a1b5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea {
+    font-family: inherit;
+}
+
+/* NAVBAR */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11,11,24,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--purple);
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ddd;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* COMMON */
+section {
+    padding: 105px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--cyan);
+}
+
+.section-description {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 45px;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 40px;
+    padding-top: 130px;
+}
+
+.hero-label {
+    color: var(--cyan);
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    max-width: 580px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 30px;
+    border: 1px solid var(--purple);
+    background: var(--purple);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(168,85,247,.4);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.btn-outline:hover {
+    background: var(--cyan);
+    color: #111;
+}
+
+/* SVG ANIMATION */
+.hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.svg-scene {
+    width: min(100%, 440px);
+    overflow: visible;
+    animation: floatScene 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(168,85,247,.2));
+}
+
+.orbit {
+    transform-origin: 200px 200px;
+    animation: rotateOrbit 14s linear infinite;
+}
+
+.orbit-two {
+    transform-origin: 200px 200px;
+    animation: rotateOrbit 20s linear infinite reverse;
+}
+
+.svg-dot {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes floatScene {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes rotateOrbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
+}
+
+/* ABOUT */
+.about-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.profile-box {
+    background: var(--card);
+    border: 1px solid rgba(34,211,238,.25);
+    padding: 15px;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.profile-box img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+    background: #22223a;
+}
+
+.upload-label {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: #282044;
+    color: var(--cyan);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#profileUpload {
+    display: none;
+}
+
+.about-text h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.info-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.info-item {
+    background: var(--card);
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.06);
+}
+
+.info-item strong {
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* SKILLS */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.06);
+    padding: 25px 15px;
+    border-radius: 18px;
+    text-align: center;
+    transition: .4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+    border-color: var(--cyan);
+    box-shadow: 0 12px 30px rgba(34,211,238,.12);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+/* PROJECT FILTERS */
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: var(--card);
+    color: white;
+    border: 1px solid #34344d;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+/* GALLERY */
+.gallery {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.06);
+    transition: .4s;
+    animation: cardAppear .7s ease both;
+}
+
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.project-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--purple);
+    box-shadow: 0 15px 35px rgba(168,85,247,.2);
+}
+
+.project-media {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #24243b;
+}
+
+.project-media img,
+.project-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.project-card:hover .project-media img,
+.project-card:hover .project-media video {
+    transform: scale(1.1);
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    margin-bottom: 8px;
+}
+
+.project-info p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.project-category {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 11px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+.details-btn {
+    margin-top: 15px;
+    padding: 9px 16px;
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.details-btn:hover {
+    background: var(--cyan);
+    color: #111;
+}
+
+/* UPLOAD AREA */
+.upload-area {
+    max-width: 900px;
+    margin: 45px auto 0;
+    padding: 30px;
+    text-align: center;
+    border: 2px dashed #555070;
+    border-radius: 20px;
+    background: rgba(168,85,247,.05);
+}
+
+.upload-area h3 {
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.upload-area input {
+    max-width: 100%;
+    color: var(--muted);
+}
+
+/* CONTACT */
+.contact-container {
+    max-width: 700px;
+    margin: auto;
+    background: var(--card);
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #202039;
+    border: 1px solid #383852;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus {
+    border-color: var(--cyan);
+}
+
+.contact-container textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,.07);
+    font-size: 13px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,.85);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    width: min(100%, 600px);
+    background: var(--card);
+    border: 1px solid var(--purple);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    animation: modalShow .3s ease;
+}
+
+@keyframes modalShow {
+    from { transform: scale(.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    section {
+        padding: 85px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #15152a;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-list {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .contact-container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+    <a href="#home" class="logo">S<span>.</span>Portfolio</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Bosh sahifa</a></li>
+        <li><a href="#about">Men haqimda</a></li>
+        <li><a href="#skills">Ko‘nikmalar</a></li>
+        <li><a href="#projects">Loyihalar</a></li>
+        <li><a href="#contact">Aloqa</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+<div>
+    <div class="hero-label">SALOM! MENING PORTFOLIO SAYTIMGA XUSH KELIBSIZ</div>
+
+    <h1>Men <span>Sarvinoz</span><br>Ijodkor va dizaynerman</h1>
+
+    <p>
+        Men kompyuter grafikasi, veb-dizayn va raqamli texnologiyalarga
+        qiziqaman. Ushbu portfolio sahifasida mening bilimlarim,
+        ijodiy ishlarim va loyihalarim bilan tanishishingiz mumkin.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#projects" class="btn">Loyihalarimni ko‘rish</a>
+        <a href="#about" class="btn btn-outline">Men haqimda</a>
+    </div>
+</div>
+
+<!-- SVG GRAPHIC -->
+<div class="hero-art">
+<svg class="svg-scene" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <circle cx="200" cy="200" r="145" fill="none"
+        stroke="#a855f7" stroke-width="1" stroke-dasharray="5 9"/>
+
+    <g class="orbit">
+        <circle cx="200" cy="55" r="10" fill="#22d3ee" filter="url(#glow)"/>
+        <circle cx="345" cy="200" r="7" fill="#a855f7"/>
+    </g>
+
+    <g class="orbit-two">
+        <circle cx="200" cy="80" r="6" fill="#a855f7"/>
+        <circle cx="200" cy="320" r="8" fill="#22d3ee"/>
+    </g>
+
+    <circle cx="200" cy="200" r="100"
+        fill="#17172d" stroke="url(#grad)" stroke-width="3"/>
+
+    <path d="M145 150 L110 200 L145 250"
+        fill="none" stroke="#22d3ee" stroke-width="9"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M255 150 L290 200 L255 250"
+        fill="none" stroke="#a855f7" stroke-width="9"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M220 135 L180 265"
+        stroke="white" stroke-width="8"
+        stroke-linecap="round"/>
+
+    <circle class="svg-dot" cx="95" cy="100" r="5" fill="#22d3ee"/>
+    <circle class="svg-dot" cx="310" cy="90" r="5" fill="#a855f7"/>
+    <circle class="svg-dot" cx="320" cy="300" r="6" fill="#22d3ee"/>
+    <circle class="svg-dot" cx="80" cy="290" r="5" fill="#a855f7"/>
+
+</svg>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+<h2 class="section-title">Men <span>haqimda</span></h2>
+<p class="section-description">Mening ta'limim, qiziqishlarim va maqsadlarim</p>
+
+<div class="about-container">
+
+    <div class="profile-box">
+        <img id="profileImage"
+        src="c:\Users\Админ\Desktop\esdaliklar\IMG_20260618_182003_149.webp"
+        alt="Portfolio egasining surati">
+
+        <label for="profileUpload" class="upload-label">
+            📷 Suratni almashtirish
+        </label>
+        <input type="file" id="profileUpload" accept="image/*">
+    </div>
+
+    <div class="about-text">
+        <h3>Qodirberganova Sarvinoz</h3>
+
+        <p>
+            Men Namangan davlat texnika universiteti magistrantiman.
+            Kompyuter grafikasi va dizayn yo‘nalishida tahsil olaman.
+            Zamonaviy grafik texnologiyalar, 3D modellashtirish,
+            veb-dizayn va kreativ loyihalar yaratishga qiziqaman.
+        </p>
+
+        <div class="info-list">
+            <div class="info-item">
+                <strong>Ta'lim muassasasi</strong>
+                Namangan davlat texnika universiteti
+            </div>
+
+            <div class="info-item">
+                <strong>Mutaxassislik</strong>
+                Kompyuter grafikasi va dizayn
+            </div>
+
+            <div class="info-item">
+                <strong>Daraja</strong>
+                Magistratura
+            </div>
+
+            <div class="info-item">
+                <strong>Qiziqishlar</strong>
+                Dizayn, 3D grafika, dasturlash
+            </div>
+        </div>
+
+        <a href="#contact" class="btn">Bog‘lanish</a>
+    </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+<h2 class="section-title">Mening <span>ko‘nikmalarim</span></h2>
+<p class="section-description">Men foydalanadigan texnologiyalar va yo‘nalishlar</p>
+
+<div class="skills">
+
+    <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>Grafik dizayn</h3>
+        <p>Ranglar, kompozitsiya va vizual dizayn</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <h3>HTML va CSS</h3>
+        <p>Web sahifalar va interfeyslar</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">💎</div>
+        <h3>3D modellashtirish</h3>
+        <p>Uch o‘lchamli obyektlar dizayni</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h3>Python</h3>
+        <p>Dasturlash va algoritmlar</p>
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+
+<h2 class="section-title">Mening <span>loyihalarim</span></h2>
+<p class="section-description">
+    Ijodiy ishlarim va amaliy loyihalarim galereyasi
+</p>
+
+<div class="filters">
+    <button class="filter-btn active" data-filter="all">Barchasi</button>
+    <button class="filter-btn" data-filter="web">Web dizayn</button>
+    <button class="filter-btn" data-filter="graphic">Grafik dizayn</button>
+    <button class="filter-btn" data-filter="3d">3D modellashtirish</button>
+    <button class="filter-btn" data-filter="video">Videolar</button>
+</div>
+
+<div class="gallery" id="gallery">
+
+    <article class="project-card" data-category="web">
+        <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+                 alt="Web dizayn loyihasi">
+        </div>
+        <div class="project-info">
+            <h3>Web Portfolio</h3>
+            <p>Zamonaviy va interaktiv shaxsiy veb-sayt dizayni.</p>
+            <span class="project-category">WEB DIZAYN</span><br>
+            <button class="details-btn"
+                data-title="Web Portfolio"
+                data-description="HTML, CSS va JavaScript texnologiyalari yordamida yaratilgan interaktiv portfolio loyihasi.">
+                Batafsil
+            </button>
+        </div>
+    </article>
+
+    <article class="project-card" data-category="graphic">
+        <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800"
+                 alt="Grafik dizayn loyihasi">
+        </div>
+        <div class="project-info">
+            <h3>Grafik kompozitsiya</h3>
+            <p>Ranglar va shakllar asosida yaratilgan kreativ kompozitsiya.</p>
+            <span class="project-category">GRAFIK DIZAYN</span><br>
+            <button class="details-btn"
+                data-title="Grafik kompozitsiya"
+                data-description="Ranglar uyg‘unligi, shakllar va vizual elementlar asosida ishlab chiqilgan grafik dizayn ishi.">
+                Batafsil
+            </button>
+        </div>
+    </article>
+
+    <article class="project-card" data-category="3d">
+        <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800"
+                 alt="3D loyiha">
+        </div>
+        <div class="project-info">
+            <h3>3D modellashtirish</h3>
+            <p>Uch o‘lchamli obyekt va shakllarni loyihalash.</p>
+            <span class="project-category">3D DIZAYN</span><br>
+            <button class="details-btn"
+                data-title="3D modellashtirish"
+                data-description="Uch o‘lchamli modellashtirish tamoyillari asosida yaratilgan dizayn loyihasi.">
+                Batafsil
+            </button>
+        </div>
+    </article>
+
+    <article class="project-card" data-category="web">
+        <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800"
+                 alt="Interfeys dizayni">
+        </div>
+        <div class="project-info">
+            <h3>UI/UX dizayn</h3>
+            <p>Foydalanuvchilar uchun qulay interfeys konsepsiyasi.</p>
+            <span class="project-category">WEB DIZAYN</span><br>
+            <button class="details-btn"
+                data-title="UI/UX dizayn"
+                data-description="Foydalanuvchi tajribasini yaxshilashga qaratilgan interfeys loyihasi.">
+                Batafsil
+            </button>
+        </div>
+    </article>
+
+    <article class="project-card" data-category="graphic">
+        <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                 alt="Vizual dizayn">
+        </div>
+        <div class="project-info">
+            <h3>Vizual dizayn</h3>
+            <p>Tabiat va zamonaviy grafik elementlar uyg‘unligi.</p>
+            <span class="project-category">GRAFIK DIZAYN</span><br>
+            <button class="details-btn"
+                data-title="Vizual dizayn"
+                data-description="Vizual kompozitsiya va grafik ifodalash usullari asosida tayyorlangan ish.">
+                Batafsil
+            </button>
+        </div>
+    </article>
+
+    <article class="project-card" data-category="3d">
+        <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=800"
+                 alt="Raqamli 3D san'at">
+        </div>
+        <div class="project-info">
+            <h3>Raqamli san'at</h3>
+            <p>Abstrakt shakllar va zamonaviy 3D ko‘rinish.</p>
+            <span class="project-category">3D DIZAYN</span><br>
+            <button class="details-btn"
+                data-title="Raqamli san'at"
+                data-description="Raqamli grafikada shakl, yorug‘lik va ranglar bilan ishlash loyihasi.">
+                Batafsil
+            </button>
+        </div>
+    </article>
+
+</div>
+
+<!-- MEDIA UPLOAD -->
+<div class="upload-area">
+    <h3>📁 Galereyaga yangi ish qo‘shish</h3>
+    <p>Kompyuteringizdan rasm yoki video tanlang. Tanlangan fayl sahifada yangi kartochka sifatida ko‘rinadi.</p>
+
+    <input type="file" id="mediaUpload" accept="image/*,video/*" multiple>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+
+<h2 class="section-title">Men bilan <span>bog‘laning</span></h2>
+<p class="section-description">Taklif va savollaringizni yuborishingiz mumkin</p>
+
+<div class="contact-container">
+
+    <form id="contactForm">
+        <input type="text" id="contactName" placeholder="Ismingiz" required>
+        <input type="email" id="contactEmail" placeholder="Elektron pochtangiz" required>
+        <input type="text" id="contactSubject" placeholder="Mavzu">
+        <textarea id="contactMessage" placeholder="Xabaringizni yozing..." required></textarea>
+        <button class="btn" type="submit">Xabarni yuborish</button>
+    </form>
+
+</div>
+</section>
+
+<footer>
+    <p>© 2026 Sarvinoz Portfolio | Barcha huquqlar himoyalangan</p>
+    <p>HTML5 • CSS3 • SVG • JavaScript</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="projectModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal">&times;</button>
+        <h2 id="modalTitle">Loyiha nomi</h2>
+        <p id="modalDescription">Loyiha haqida ma'lumot.</p>
+    </div>
+</div>
+
+<script>
+// MOBIL MENYU
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// GALEREYANI FILTRLASH
+const filterButtons = document.querySelectorAll(".filter-btn");
+const gallery = document.getElementById("gallery");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const category = button.dataset.filter;
+
+        gallery.querySelectorAll(".project-card").forEach(card => {
+            const show = category === "all" ||
+                         card.dataset.category === category;
+
+            card.style.display = show ? "block" : "none";
+
+            if (show) {
+                card.style.animation = "none";
+                void card.offsetWidth;
+                card.style.animation = "cardAppear .7s ease both";
+            }
+        });
+    });
+});
+
+// LOYIHA HAQIDA MODAL OYNASI
+const modal = document.getElementById("projectModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+
+document.addEventListener("click", event => {
+    const button = event.target.closest(".details-btn");
+
+    if (button) {
+        modalTitle.textContent = button.dataset.title;
+        modalDescription.textContent = button.dataset.description;
+        modal.style.display = "flex";
+    }
+});
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+// SHAXSIY SURATNI YUKLASH
+document.getElementById("profileUpload").addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Iltimos, rasm faylini tanlang!");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        document.getElementById("profileImage").src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// GALEREYAGA RASM VA VIDEO QO‘SHISH
+const mediaUpload = document.getElementById("mediaUpload");
+
+mediaUpload.addEventListener("change", function() {
+    const files = Array.from(this.files);
+
+    files.forEach(file => {
+        const isImage = file.type.startsWith("image/");
+        const isVideo = file.type.startsWith("video/");
+
+        if (!isImage && !isVideo) return;
+
+        const url = URL.createObjectURL(file);
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.dataset.category = isVideo ? "video" : "graphic";
+
+        const media = document.createElement("div");
+        media.className = "project-media";
+
+        if (isImage) {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = file.name;
+            media.appendChild(img);
+        } else {
+            const video = document.createElement("video");
+            video.src = url;
+            video.controls = true;
+            video.preload = "metadata";
+            media.appendChild(video);
+        }
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const title = document.createElement("h3");
+        title.textContent = file.name;
+
+        const description = document.createElement("p");
+        description.textContent = isVideo
+            ? "Galereyaga yuklangan video loyiha."
+            : "Galereyaga yuklangan yangi rasm loyiha.";
+
+        const category = document.createElement("span");
+        category.className = "project-category";
+        category.textContent = isVideo ? "VIDEO" : "GRAFIK DIZAYN";
+
+        info.append(title, description, category);
+        card.append(media, info);
+        gallery.prepend(card);
+    });
+
+    // Yangi yuklangan media ham filtrda ko‘rinishi uchun
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    document.querySelector('[data-filter="all"]').classList.add("active");
+
+    gallery.querySelectorAll(".project-card").forEach(card => {
+        card.style.display = "block";
+    });
+
+    this.value = "";
+});
+
+// ABOUT SURATINI YUKLASHDA OLDINGI FAYLNI ALMASHTIRISH
+
+// SCROLL REVEAL ANIMATSIYASI
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+
+// ALOQA FORMASI
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const subject = document.getElementById("contactSubject").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
+
+    const mailBody =
+        "Ism: " + name +
+        "\nEmail: " + email +
+        "\nXabar: " + message;
+
+    const mailto = "mailto:example@gmail.com"
+        + "?subject=" + encodeURIComponent(subject || "Portfolio saytidan xabar")
+        + "&body=" + encodeURIComponent(mailBody);
+
+    window.location.href = mailto;
+});
+</script>
+
+</body>
+</html>
